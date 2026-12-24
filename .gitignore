@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.parcial.mkv
+.*.efe_tmp/
+midia_teste/
