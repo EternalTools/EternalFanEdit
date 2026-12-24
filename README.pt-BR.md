@@ -6,6 +6,8 @@
 
 > Monte a **versão definitiva** de um filme: o seu **BDRemux** recebe as cenas que só existem em outras versões (DVD, TV, VHS, versão estendida, outro fan edit...). A imagem da base fica **intacta** (copiada sem recodificar) e cada cena entra **no quadro exato**, com o **enquadramento certo**, o **som sincronizado** e tudo **conferido** no fim. Da família do [EternalDub](https://github.com/EternalTools/EternalDub), do [EternalCut](https://github.com/EternalTools/EternalCut) e do [EternalRemux](https://github.com/EternalTools/EternalRemux).
 
+**⬇️ O jeito mais fácil:** baixe o **[EternalTools-Instalador.exe](https://github.com/EternalTools/EternalTools/releases/latest/download/EternalTools-Instalador.exe)**, abra e clique em **Instalar** no EternalFanEdit. Ele cuida do FFmpeg e das atualizações, e não precisa de Python. Se o Windows avisar, clique em **Mais informações ▸ Executar assim mesmo**. [Conheça o EternalTools](https://github.com/EternalTools/EternalTools).
+
 🇺🇸 **[Read in English](README.md)**
 
 **Idioma:** português ou inglês, em **Opções**. A escolha vale para todas as ferramentas EternalTools (o EternalDub e o EternalSite têm a opção deles).
@@ -64,11 +66,19 @@ O EternalFanEdit nasceu de um caso assim (um fan edit de *Killer Klowns From Out
 
 ## Instalação
 
-**Opção A: código-fonte (precisa de Python)**
-1. Extraia a pasta do EternalFanEdit num lugar qualquer.
-2. Dê dois cliques em **`Iniciar_EternalFanEdit.bat`** (na primeira vez ele instala o numpy e o PySide6).
+**Opção A: pelo EternalTools (o mais fácil)**
+1. Baixe e abra o **[EternalTools-Instalador.exe](https://github.com/EternalTools/EternalTools/releases/latest/download/EternalTools-Instalador.exe)**.
+2. Clique em **Instalar** no EternalFanEdit.
 
 **Opção B: programa independente (sem precisar de Python)**
+1. Na página de **Releases**, baixe o `EternalFanEdit-Windows-pasta.zip`.
+2. Extraia e dê dois cliques em **`EternalFanEdit.exe`**.
+
+**Opção C: código-fonte (precisa de Python)**
+1. **Code ▸ Download ZIP** nesta página e extraia numa pasta nova.
+2. Dê dois cliques em **`Iniciar_EternalFanEdit.bat`** (na primeira vez ele instala o numpy e o PySide6).
+
+**Gerar o programa independente você mesmo**
 - Com Python instalado: dois cliques em **`Gerar_EXE.bat`** (o resultado fica em `dist\EternalFanEdit\`).
 - Sem instalar nada: no GitHub, **Actions ▸ Gerar EternalFanEdit.exe ▸ Run workflow**; o zip aparece em **Artifacts** em uns 5 minutos.
 

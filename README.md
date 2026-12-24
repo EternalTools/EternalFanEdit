@@ -6,6 +6,8 @@
 
 > Build the **definitive version** of a movie: your **BDRemux** receives the scenes that only exist in other versions (DVD, TV, VHS, extended cut, another fan edit...). The base picture stays **untouched** (copied without re-encoding) and every scene goes in at the **exact frame**, with the **right framing**, **synced audio** and everything **verified** at the end. Part of the family of [EternalDub](https://github.com/EternalTools/EternalDub), [EternalCut](https://github.com/EternalTools/EternalCut) and [EternalRemux](https://github.com/EternalTools/EternalRemux).
 
+**⬇️ The easiest way:** download **[EternalTools-Instalador.exe](https://github.com/EternalTools/EternalTools/releases/latest/download/EternalTools-Instalador.exe)**, open it and click **Install** on EternalFanEdit. It takes care of FFmpeg and updates, with no Python needed. If Windows warns you, click **More info ▸ Run anyway**. [About EternalTools](https://github.com/EternalTools/EternalTools).
+
 🇧🇷 **[Leia em português](README.pt-BR.md)** (the main documentation) · The interface is available in English and Portuguese (**Options**).
 
 ---
@@ -39,7 +41,7 @@ EternalFanEdit keeps **the BDRemux a BDRemux**. Only the scenes that come from e
 
 ## Requirements
 
-Windows 10/11 (Linux works too), **FFmpeg 6+** with libx264/libx265, libaom for AV1 bases and libvpx for VP9 bases (`winget install Gyan.FFmpeg`, or `ffmpeg.exe`/`ffprobe.exe` next to the program), Python 3.10+ with numpy, PySide6 and Pillow to run from source (`Iniciar_EternalFanEdit.bat` installs them), optionally **EternalQuality** (its `EternalQuality-<version>` folder inside the same EternalTools folder, or chosen in *Opções*), and about **twice the base size** of free disk space while generating.
+Windows 10/11 (Linux works too), **FFmpeg 6+** with libx264/libx265, libaom for AV1 bases and libvpx for VP9 bases (`winget install Gyan.FFmpeg`, or `ffmpeg.exe`/`ffprobe.exe` next to the program; EternalTools installs it for you), Python 3.10+ with numpy, PySide6 and Pillow to run from source (`Iniciar_EternalFanEdit.bat` installs them), optionally **EternalQuality** (its `EternalQuality-<version>` folder inside the same EternalTools folder, or chosen in *Opções*), and about **twice the base size** of free disk space while generating.
 
 ## Quick start
 
