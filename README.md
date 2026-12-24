@@ -10,6 +10,18 @@
 
 🇧🇷 **[Leia em português](README.pt-BR.md)** (the main documentation) · The interface is available in English and Portuguese (**Options**).
 
+<!-- imagens -->
+<p align="center">
+  <img src="docs/en/demo.gif" alt="EternalFanEdit finds the scenes missing from one copy and brings them from another" width="760">
+</p>
+
+<p align="center">
+  <a href="docs/en/cena_inserida.png"><img src="docs/en/cena_inserida.png" alt="The final scene, missing from the base, now in place" title="The final scene, missing from the base, now in place" width="760"></a>
+</p>
+
+<sub>In the pictures: <i>A Trip to the Moon</i> (Georges Méliès, 1902) and Brazilian music recorded between 1902 and 1914 (Internet Archive), in the public domain.</sub>
+<!-- /imagens -->
+
 ---
 
 ## Why?

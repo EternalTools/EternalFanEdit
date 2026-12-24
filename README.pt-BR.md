@@ -10,6 +10,18 @@
 
 🇺🇸 **[Read in English](README.md)**
 
+<!-- imagens -->
+<p align="center">
+  <img src="docs/demo.gif" alt="O EternalFanEdit acha as cenas que faltam numa cópia e as traz de outra" width="760">
+</p>
+
+<p align="center">
+  <a href="docs/cena_inserida.png"><img src="docs/cena_inserida.png" alt="A cena final, que falta na base, já no lugar" title="A cena final, que falta na base, já no lugar" width="760"></a>
+</p>
+
+<sub>Nas imagens: <i>Viagem à Lua</i> (Georges Méliès, 1902) e música brasileira gravada entre 1902 e 1914 (Internet Archive), em domínio público.</sub>
+<!-- /imagens -->
+
 **Idioma:** português ou inglês, em **Opções**. A escolha vale para todas as ferramentas EternalTools (o EternalDub e o EternalSite têm a opção deles).
 
 ---
