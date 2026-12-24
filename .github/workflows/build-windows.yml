@@ -1,0 +1,90 @@
+# Gera o EternalFanEdit.exe nos servidores do GitHub: quem baixa nao precisa de Python.
+# Builds EternalFanEdit.exe on GitHub's servers, so whoever downloads it does not need Python.
+#
+# Roda sozinho quando sai uma versao (tag "v...") e quando o EternalTools pede o .exe de uma versao que ja saiu.
+# Para testar sem publicar nada: aba "Actions" > "Gerar EternalFanEdit.exe" > "Run workflow" (o resultado fica em "Artifacts").
+name: Gerar EternalFanEdit.exe
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  repository_dispatch:
+    types: [gerar-exe]
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.client_payload.tag || (github.ref_type == 'tag' && github.ref_name) || '' }}
+  PYTHONUTF8: "1"
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # O codigo tem de ser o da versao pedida: a primeira do CHANGELOG
+      - name: Conferir a versao
+        run: |
+          $linha = (Select-String -Path CHANGELOG.md -Pattern '^##\s+v?(\d+(\.\d+)+)' | Select-Object -First 1)
+          $versao = $linha.Matches[0].Groups[1].Value
+          "VERSAO=$versao" | Add-Content $env:GITHUB_ENV
+          if ($env:TAG -and $env:TAG -ne "v$versao") { throw "O codigo e da $versao, mas o pedido foi para $env:TAG" }
+
+      - name: Instalar componentes
+        run: python -m pip install --upgrade pyinstaller -r requirements.txt "PySide6==6.12.0"
+
+      # Sem o FFmpeg, a ferramenta abre um aviso e fica esperando um clique que nunca vem. Ele serve so para o teste
+      # e nao vai no zip. E a mesma versao que o EternalTools instala.
+      - name: FFmpeg para o autoteste
+        run: |
+          $zip = "$env:RUNNER_TEMP\ffmpeg.zip"
+          Invoke-WebRequest "https://github.com/GyanD/codexffmpeg/releases/download/9.0.2/ffmpeg-9.0.2-essentials_build.zip" -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne "60f467265b1e312373dbcd92200c2618a74850f98d3d078e94296bb3fa2047ba") { throw "O FFmpeg baixado nao confere" }
+          Expand-Archive $zip "$env:RUNNER_TEMP\ffmpeg"
+          (Get-ChildItem "$env:RUNNER_TEMP\ffmpeg" -Recurse -Filter ffmpeg.exe).DirectoryName | Add-Content $env:GITHUB_PATH
+
+      - name: Gerar o programa
+        run: python -m PyInstaller EternalFanEdit.spec --noconfirm --clean
+
+      - name: Autoteste do .exe
+        run: |
+          $p = Start-Process "dist\EternalFanEdit\EternalFanEdit.exe" -ArgumentList "--autoteste", "`"$PWD\autoteste.txt`"" -PassThru
+          $null = $p.Handle
+          $acabou = $p.WaitForExit(600000)
+          if (Test-Path autoteste.txt) { Get-Content autoteste.txt -Encoding utf8 }
+          if (-not $acabou) { $p.Kill(); throw "O programa nao terminou o autoteste em 10 minutos" }
+          if ($p.ExitCode -ne 0) { throw "O autoteste falhou (codigo $($p.ExitCode))" }
+
+      - name: Juntar os arquivos
+        run: |
+          foreach ($a in "README.md", "README.pt-BR.md", "CHANGELOG.md", "LICENSE", "CREDITS.md", "icone.png") {
+            if ((Test-Path $a) -and -not (Test-Path "dist\EternalFanEdit\_internal\$a")) { Copy-Item $a "dist\EternalFanEdit\" }
+          }
+          python -c "import shutil; shutil.make_archive('EternalFanEdit-Windows-pasta', 'zip', 'dist', 'EternalFanEdit')"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: EternalFanEdit-Windows
+          path: |
+            EternalFanEdit-Windows-pasta.zip
+
+      - name: Colocar na Release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) { gh release create $env:TAG --verify-tag --title "EternalFanEdit $env:VERSAO" --generate-notes }
+          gh release upload $env:TAG EternalFanEdit-Windows-pasta.zip --clobber
+          if ($LASTEXITCODE -ne 0) { throw "Nao consegui enviar o arquivo para a Release" }
